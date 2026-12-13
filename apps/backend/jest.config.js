@@ -12,6 +12,7 @@ module.exports = {
       },
     ],
   },
+  preset: "@medusajs/test-utils",
   testEnvironment: "node",
   moduleFileExtensions: ["js", "ts", "json"],
   modulePathIgnorePatterns: ["dist/", "<rootDir>/.medusa/"],

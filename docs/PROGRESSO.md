@@ -69,5 +69,36 @@ Ler este arquivo antes de iniciar qualquer fase. Ele diz o que já existe e o qu
 - Admin de dev: credenciais em `apps/backend/.env.dev-admin` (fora do git).
 - Sem commit ainda.
 
+## Fase 2 — Comércio (concluída em 2026-12-12)
+
+### O que foi feito
+- `clients/_template/store.config.json`: configuração por cliente (nome, moeda, região, endereço do estoque, frete de teste).
+- `src/scripts/setup-store.ts` (`npm run setup:store -w apps/backend`): configura a loja para o Brasil de forma **idempotente** — BRL padrão, região Brasil, região fiscal, local de estoque ligado ao canal, chave publicável, perfil de envio padrão, frete manual de teste (desligável). Não cria produtos.
+- **Correção de segurança (IDOR/BOLA)**: `GET /store/orders/:id` era aberto por padrão no Medusa (qualquer pessoa com o ID via o pedido). Novo middleware `src/api/middlewares/order-ownership.ts` aplica a política descrita em docs/SECURITY.md.
+- Testes de integração HTTP com banco real descartável (`integration-tests/http`): catálogo, variantes, categorias, coleções, estoque, clientes, carrinho, pedido, cancelamento, IDOR.
+- Testes isolados do ambiente de dev: `.env.test` zera `REDIS_URL` e `S3_BUCKET` (o Medusa sempre carrega o `.env` de dev junto).
+- Docs: DATABASE.md, API.md (esboço), SECURITY.md (início).
+
+### Evidências (executado)
+| Verificação | Resultado |
+|---|---|
+| `setup:store` 1ª execução | região, região fiscal, estoque, frete criados |
+| `setup:store` 2ª execução | nada criado; contagem no banco = 1 de cada; 0 produtos |
+| `catalog-inventory.spec.ts` | 8/8 |
+| `customer-cart-order.spec.ts` | 11/11 |
+| Testes unitários | 4/4 |
+| `tsc` / lint | sem erros / sem problemas |
+
+### Problemas encontrados e resolvidos
+- Banco novo sem perfil de envio padrão → `setup-store` cria quando falta.
+- Produto sem `shipping_profile_id` não pode ser comprado → regra documentada (DATABASE.md) e obrigatória para o importador.
+- Testes usavam o Redis de dev por herança do `.env` → isolados.
+
+### Pendências e riscos
+- Pedido de visitante continua acessível por quem tiver o ID (necessário para confirmação). Avaliar token por e-mail na Fase 6.
+- Código de busca do starter (`src/search/helpers/resolve-product-ids.ts`) gera aviso ao excluir opção de produto com o event bus Redis. Não quebra nada; revisar na Fase 5 (busca).
+- RBAC licenciado (decidir antes da Fase 4).
+- Pagamento ainda é o provider de sistema (sem cobrança) até a Fase 6.
+
 ## Próximo passo
-Fase 2 — Comércio (aguardando aprovação). Plano em docs/FASE-2-PLANO.md.
+Fase 3 — Importador Inteligente (aguardando aprovação). Plano em docs/FASE-3-PLANO.md.

@@ -1,0 +1,29 @@
+{
+  "$comment": "Configuração inicial da loja. Copie para clients/<slug-do-cliente>/store.config.json e ajuste. Usado por: npm run setup:store -w apps/backend",
+  "store": {
+    "name": "Nome da Loja",
+    "currencies": ["brl"],
+    "defaultCurrency": "brl"
+  },
+  "region": {
+    "name": "Brasil",
+    "countries": ["br"],
+    "automaticTaxes": true
+  },
+  "stockLocation": {
+    "name": "Estoque principal",
+    "address": {
+      "address_1": "Rua Exemplo, 100",
+      "city": "São Paulo",
+      "province": "SP",
+      "postal_code": "01000-000",
+      "country_code": "BR"
+    }
+  },
+  "testShipping": {
+    "$comment": "Frete manual SOMENTE para testes/homologação. Desative (enabled=false) antes da produção; o frete real vem das integrações (Fase 6).",
+    "enabled": true,
+    "name": "Frete de teste (manual)",
+    "amount": 0
+  }
+}
