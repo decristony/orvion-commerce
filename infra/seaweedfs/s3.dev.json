@@ -1,0 +1,15 @@
+{
+  "identities": [
+    {
+      "name": "medusa-dev",
+      "credentials": [
+        { "accessKey": "dev-access-key", "secretKey": "dev-secret-key-troque-em-producao" }
+      ],
+      "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+    },
+    {
+      "name": "anonymous",
+      "actions": ["Read"]
+    }
+  ]
+}
