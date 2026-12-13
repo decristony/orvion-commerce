@@ -16,3 +16,6 @@ static/
 .turbo/
 .vercel/
 *.pem
+
+# Claude Code (configuração local)
+.claude/settings.local.json

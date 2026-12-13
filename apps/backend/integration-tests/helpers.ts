@@ -101,3 +101,38 @@ export async function createVariantProduct(
   }
   return { product, variants: data.variants as { id: string; sku: string; inventory_items: { inventory_item_id: string }[] }[] }
 }
+
+export const TEST_ADDRESS = {
+  first_name: "Cliente",
+  last_name: "Teste",
+  address_1: "Rua das Flores, 10",
+  city: "São Paulo",
+  province: "SP",
+  postal_code: "01001-000",
+  country_code: "br",
+  phone: "11999999999",
+}
+
+/** Faz um pedido real pela Store API (carrinho → frete → pagamento de sistema → finalizar). */
+export async function placeOrder(
+  api: AxiosInstance,
+  ctx: { regionId: string; shippingOptionId?: string },
+  headers: { headers: Record<string, string> },
+  items: { variant_id: string; quantity: number }[],
+  email = "comprador@teste.local"
+) {
+  const { data } = await api.post("/store/carts", { region_id: ctx.regionId }, headers)
+  const cartId = data.cart.id as string
+  for (const item of items) await api.post(`/store/carts/${cartId}/line-items`, item, headers)
+  await api.post(`/store/carts/${cartId}`, { email, shipping_address: TEST_ADDRESS, billing_address: TEST_ADDRESS }, headers)
+  if (!ctx.shippingOptionId) throw new Error("loja de teste sem opção de frete")
+  await api.post(`/store/carts/${cartId}/shipping-methods`, { option_id: ctx.shippingOptionId }, headers)
+  const pc = await api.post("/store/payment-collections", { cart_id: cartId }, headers)
+  await api.post(
+    `/store/payment-collections/${pc.data.payment_collection.id}/payment-sessions`,
+    { provider_id: "pp_system_default" },
+    headers
+  )
+  const done = await api.post(`/store/carts/${cartId}/complete`, {}, headers)
+  return done.data.order as { id: string; display_id: number; total: number }
+}

@@ -1,0 +1,7 @@
+﻿Handle;Nome;Descrição;Status;Categoria;SKU;Opção 1 nome;Opção 1 valor;Opção 2 nome;Opção 2 valor;Preço;Estoque;Peso (g);Imagens
+camiseta-basica;Camiseta Básica;Camiseta 100% algodão.;publicado;Roupas > Camisetas;CAM-P-PR;Tamanho;P;Cor;Preta;59,90;10;180;camiseta-basica.jpg
+camiseta-basica;Camiseta Básica;Camiseta 100% algodão.;publicado;Roupas > Camisetas;CAM-M-PR;Tamanho;M;Cor;Preta;59,90;15;180;
+camiseta-basica;Camiseta Básica;Camiseta 100% algodão.;publicado;Roupas > Camisetas;CAM-G-PR;Tamanho;G;Cor;Preta;59,90;8;180;
+camiseta-basica;Camiseta Básica;Camiseta 100% algodão.;publicado;Roupas > Camisetas;CAM-P-BR;Tamanho;P;Cor;Branca;59,90;10;180;
+camiseta-basica;Camiseta Básica;Camiseta 100% algodão.;publicado;Roupas > Camisetas;CAM-M-BR;Tamanho;M;Cor;Branca;59,90;15;180;
+camiseta-basica;Camiseta Básica;Camiseta 100% algodão.;publicado;Roupas > Camisetas;CAM-G-BR;Tamanho;G;Cor;Branca;59,90;8;180;

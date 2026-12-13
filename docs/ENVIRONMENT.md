@@ -27,5 +27,23 @@ Dois arquivos, ambos **fora do git** (há modelos versionados):
 | `S3_PREFIX` | não | prefixo das chaves |
 | `MEDUSA_DISABLE_TELEMETRY` | recomendado | `true` — sem envio de dados de uso ao Medusa |
 
+### Importador (todas opcionais; padrão entre parênteses)
+| Variável | Descrição |
+|---|---|
+| `PRODUCT_IMPORT_MAX_MB` (15), `PRODUCT_IMPORT_MAX_ROWS` (10000) | limites da planilha |
+| `PRODUCT_IMPORT_BATCH_SIZE` (25) | produtos por lote no processamento |
+| `PRODUCT_IMPORT_DRAFT_TTL_DAYS` (7) | dias até apagar rascunho não confirmado |
+| `PRODUCT_IMPORT_ZIP_MAX_MB` (200), `PRODUCT_IMPORT_ZIP_MAX_FILES` (2000), `PRODUCT_IMPORT_ZIP_MAX_UNCOMPRESSED_MB` (1024) | limites do ZIP de imagens |
+| `PRODUCT_IMPORT_IMAGE_MAX_MB` (10) | tamanho máximo de cada imagem |
+| `PRODUCT_IMPORT_URL_TIMEOUT_MS` (15000) | tempo máximo para baixar uma imagem por URL |
+| `PRODUCT_IMPORT_OWN_FILE_URL_PREFIXES` | outros prefixos de URL do armazenamento da própria loja (além de `S3_FILE_URL` e `MEDUSA_BACKEND_URL/static`) |
+| `PRODUCT_IMPORT_URL_ALLOWED_HOSTS` | **só dev/teste** — hosts liberados da proteção SSRF; ignorada em produção |
+
 ## Arquivos locais de desenvolvimento
 - `apps/backend/.env.dev-admin`: credenciais do admin **de desenvolvimento** criado na Fase 1. Ignorado pelo git; nunca usar em produção.
+
+### Painel
+| Variável (padrão) | Para que serve |
+|---|---|
+| `LOW_STOCK_THRESHOLD` (5) | a partir de quantas unidades disponíveis a variante aparece em "Estoque baixo" |
+| `STORE_TIMEZONE` (America/Sao_Paulo) | fuso usado para agrupar vendas por dia no painel |

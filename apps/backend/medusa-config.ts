@@ -113,5 +113,9 @@ module.exports = defineConfig({
     // A loja entregue não depende do Medusa Cloud (ADR-009): o plugin é carregado por padrão e aqui é removido.
     { resolve: "@medusajs/cloud", options: { disabled: true } },
   ],
-  modules: [...redisModules, ...(fileModule ? [fileModule] : [])],
+  modules: [
+    ...redisModules,
+    ...(fileModule ? [fileModule] : []),
+    { resolve: "./src/modules/product-import" },
+  ],
 })
